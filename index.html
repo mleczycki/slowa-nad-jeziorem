@@ -3,73 +3,267 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Polityka prywatności gry Słowa nad jeziorem. Informacje o danych, zakupach, reklamach, prawach użytkowników i kontakcie z wydawcą.">
 <title>Polityka prywatności — Słowa nad jeziorem</title>
+<meta name="description" content="Polityka prywatności gry Słowa nad jeziorem na Androida. Dane gracza, prywatność reklam, zakup Premium i kontakt z wydawcą.">
+<meta name="theme-color" content="#113f3a">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://mleczycki.github.io/slowa-nad-jeziorem/">
 <style>
-:root{color-scheme:light;--ink:#243a32;--green:#365e4a;--line:#d9dfd4;--paper:#fffdf6}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
-body{margin:0;background:#f1f0e5;color:var(--ink);font:17px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif}
-a{color:#235d47;text-underline-offset:.2em;overflow-wrap:anywhere}a:focus-visible,summary:focus-visible{outline:3px solid #b37918;outline-offset:4px}
-header{background:#234e42;color:#fffdf3;padding:2.5rem max(1.2rem,calc((100vw - 860px)/2)) 3.8rem}
-header p{margin:0}.brand{font-size:1.45rem;font-weight:700;letter-spacing:-.03em}.tag{opacity:.82;margin-top:.35rem}
-main{max-width:920px;margin:-1.6rem auto 3rem;background:var(--paper);border:1px solid var(--line);border-radius:1.3rem;padding:clamp(1.2rem,4vw,3rem);box-shadow:0 12px 40px #193c2810}
-h1{font-size:clamp(1.9rem,4vw,2.6rem);line-height:1.22;letter-spacing:-.035em;margin:.2rem 0 1.2rem}
-h2{font-size:1.35rem;line-height:1.35;margin:2.4rem 0 .7rem;padding-top:1rem;border-top:1px solid var(--line)}
-p{margin:.8rem 0}li{margin:.55rem 0}ul{padding-left:1.3rem}
-details{margin:1.6rem 0;background:#f1f4eb;border-radius:.7rem;padding:.75rem 1.1rem}summary{cursor:pointer;font-weight:650}details ul{columns:2;column-gap:2rem;font-size:.95rem}details li{break-inside:avoid}
-footer{text-align:center;padding:0 1.2rem 2rem;color:#526455;font-size:.9rem}.jump{display:inline-block;margin-bottom:1rem}
-@media(max-width:600px){main{margin:-1.6rem .65rem 2rem;border-radius:1rem}details ul{columns:1}body{font-size:16px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{body{background:white;color:black}header,details,footer,.jump{display:none}main{margin:0;border:0;box-shadow:none;padding:0;max-width:none}a{color:inherit}h2{break-after:avoid}}
-.lead{font-size:1.08rem;line-height:1.6}.date{font-size:.92rem;color:#486452}
-.brand{display:flex;align-items:center;gap:.7rem}.brand svg{width:2.5rem;height:2.5rem;flex-shrink:0}
-.tag{margin-left:3.2rem}.brief{padding:1rem 1.2rem;background:#edf4ed;border-left:4px solid #5c8568;border-radius:0 .7rem .7rem 0}
-.brief p{margin:0}.brief p+p{margin-top:.55rem}h1,h2{overflow-wrap:anywhere}
-@media(max-width:450px){.brand{font-size:1.25rem}.brief{padding:.8rem}h1{font-size:1.72rem}h2{font-size:1.22rem}}
+:root{color-scheme:light;--green:#123f3a;--ink:#243a36;--muted:#516760;--gold:#926428;--rule:#d8e0d9;--cream:#fffdf7;--max:71rem}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);background:var(--cream);font:1.0625rem/1.72 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+a{color:#05625a;text-decoration-thickness:.07em;text-underline-offset:.2em}
+a:hover{color:#83541f}
+a:focus-visible,summary:focus-visible{outline:3px solid #ba8127;outline-offset:4px;border-radius:2px}
+.skip{position:absolute;top:-8rem;left:1rem;z-index:5;padding:.5rem 1rem;background:white}
+.skip:focus{top:1rem}
+.wrap{width:min(var(--max),90%);margin-inline:auto}
+header{position:relative;isolation:isolate;overflow:hidden;background:var(--green);color:var(--cream)}
+.lake{position:absolute;bottom:0;right:0;height:100%;width:min(65%,64rem);mask-image:linear-gradient(to right,transparent,#000 37%);z-index:-2}
+header:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#123f3a 36%,rgba(18,63,58,.92) 43%,rgba(18,63,58,0) 69%)}
+.banner{padding-block:2.5rem 2.85rem}
+.leaf{display:block;color:#f6d79d;width:2.8rem;height:2.8rem;margin-bottom:.6rem}
+h1,h2{font-family:Georgia,"Times New Roman",serif;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.5rem,4.35vw,3.8rem);font-weight:500;line-height:1.13;letter-spacing:-.032em}
+.brand{font-size:1.06rem;font-weight:550;margin:.62rem 0 0;color:#ffdfa9}
+.date{font-size:.875rem;color:#d4e4dc;margin-top:.18rem}
+main{display:grid;grid-template-columns:16.5rem minmax(0,1fr);column-gap:clamp(2.5rem,6.4vw,6.8rem);align-items:start;padding-block:2.75rem 4rem}
+nav{position:sticky;top:1.35rem;max-height:calc(100vh - 2.7rem);overflow:auto;padding:.45rem .45rem .65rem 0;scrollbar-width:thin}
+nav h2,summary{font:650 .83rem/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--muted);letter-spacing:.11em;text-transform:uppercase}
+nav h2{margin-bottom:1.05rem}
+nav ol{list-style:none;padding:0;margin:0}
+nav a{display:grid;grid-template-columns:1.94rem auto;padding:.47rem .25rem;border-bottom:1px solid var(--rule);color:#284b43;font-size:.92rem;line-height:1.46;text-decoration:none}
+nav a:hover,summary:hover{background:#edf4ec;color:#104b3e}
+nav a:focus-visible{outline-offset:-2px}
+nav a span{color:var(--gold);font-variant-numeric:tabular-nums;font-weight:550}
+nav details{display:none}
+article{min-width:0;max-width:46rem}
+article:focus{outline:none}
+p{margin:0 0 .95rem}
+article .lead{font:500 1.53rem/1.45 Georgia,"Times New Roman",serif;letter-spacing:-.009em;color:var(--green);margin:0 0 1.3rem}
+.brief{background:#eaf2eb;border-left:3px solid #3e7561;border-radius:0 .6rem .6rem 0;padding:1.1rem 1.42rem;font-size:1.025rem;line-height:1.65}
+.brief p+p{margin-top:.78rem}
+.brief p,.notice p,li p{margin:0}
+strong{font-weight:660;color:#123f3a}
+.shortcuts{display:flex;flex-wrap:wrap;gap:.45rem 1.48rem;margin-top:1.1rem;font-size:.925rem;font-weight:550}
+.shortcuts a{padding:.12rem 0}
+section{margin-top:2.3rem;padding-top:1.75rem;border-top:1px solid var(--rule)}
+section:first-of-type{margin-top:1.7rem}
+section h2{display:grid;grid-template-columns:auto 1fr;gap:.55rem;font-size:clamp(1.48rem,2.4vw,1.96rem);line-height:1.2;font-weight:600;letter-spacing:-.02em;color:var(--green);margin-bottom:1.16rem}
+section h2 span{color:var(--gold);font-variant-numeric:lining-nums}
+section h2:target{color:#005d50}
+ul{padding:0 0 0 1.36rem;margin-block:1rem 1.35rem}
+ul li{padding-left:.24rem;margin:.75rem 0}
+ul li::marker{color:#a67634}
+.notice,.legacy{padding:1.1rem 1.35rem;border-left:3px solid #c09c56;border-radius:0 .5rem .5rem 0;background:#f8f2e4;margin-block:1.5rem}
+p:target{outline:2px solid #976720;outline-offset:5px}
+footer{background:var(--green);color:var(--cream);font-size:.925rem;line-height:1.65}
+footer a,footer a:hover{color:#ffe0a6}
+.end{display:flex;align-items:center;justify-content:space-between;gap:1.3rem;flex-wrap:wrap;padding-block:2.1rem}
+.top{text-decoration:none;display:inline-flex;gap:.6rem;align-items:center;padding-block:.3rem}
+.top span{font-size:1.25rem}
+@media(min-width:1600px){header:before{background:linear-gradient(90deg,#123f3a 40%,rgba(18,63,58,.9) 50%,transparent 73%)}}
+@media(max-width:1050px){
+  main{grid-template-columns:13.6rem minmax(0,1fr);gap:2.2rem}
+  nav a{font-size:.86rem}
+}
+@media(max-width:890px){
+  .wrap{width:min(90%,44rem)}
+  main{display:block;padding-block:1.5rem 3rem}
+  nav{padding:0 0 1.45rem;max-height:none;overflow:visible;position:static}
+  nav .desktop{display:none}
+  nav details{display:block;border-block:1px solid #cbd9ce}
+  summary{cursor:pointer;padding:1rem .15rem;color:var(--green);display:flex;justify-content:space-between;align-items:center;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"";width:.47rem;height:.47rem;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:.45rem}
+  details[open] summary:after{transform:rotate(225deg)}
+  nav a{font-size:1rem;padding:.68rem .25rem}
+  nav li:last-child a{border-bottom:0}
+  .lake{width:63%;height:100%}
+  header:before{background:linear-gradient(90deg,#123f3a 38%,rgba(18,63,58,.89) 51%,transparent 76%)}
+  .banner{padding-block:2rem 2.3rem}
+  .brand{font-size:1rem}
+}
+@media(max-width:680px){
+  body{font-size:1rem;line-height:1.66}
+  .wrap{width:89%}
+  .lake{width:100%;height:auto;max-height:9.5rem;mask-image:none}
+  header:before{background:linear-gradient(180deg,#123f3a 0%,#123f3a calc(100% - min(9.5rem,38vw)),rgba(18,63,58,.05) calc(100% - min(4.6rem,18vw)),rgba(18,63,58,0))}
+  .banner{padding-block:1.4rem min(9.35rem,37vw)}
+  .leaf{width:2.25rem;height:2.25rem;margin-bottom:.42rem}
+  h1{font-size:clamp(1.75rem,7.9vw,2.72rem);letter-spacing:-.025em}
+  .brand{text-wrap:balance;font-size:clamp(.875rem,3.6vw,1rem);margin-top:.55rem;line-height:1.55}
+  .date{font-size:.815rem}
+  main{padding-block:1.15rem 2.3rem}
+  nav{padding-bottom:1.25rem}
+  summary{padding-block:.8rem}
+  article .lead{font-size:1.31rem;line-height:1.42;margin-bottom:1.18rem}
+  .brief,.notice,.legacy{font-size:1rem;padding:.95rem 1rem}
+  .shortcuts{column-gap:1.17rem}
+  section{margin-top:1.8rem;padding-top:1.5rem}
+  section h2{gap:.42rem}
+  .end{padding-block:1.55rem}
+}
+@media print{
+  @page{margin:17mm}
+  :root{--ink:black;--green:black;--gold:black}
+  .lake,.leaf,header:before,.skip,nav,.shortcuts,.top{display:none}
+  header,footer,.brief,.notice,.legacy{background:none;color:black}
+  .wrap{width:100%;max-width:none;padding:0}
+  main{display:block}
+  header{margin-bottom:1.6rem}
+  .brand,.date,strong,a,footer a{color:black}
+  body,.brief,.notice,.legacy{font-size:10.5pt;line-height:1.45}
+  p,li{orphans:3;widows:3}
+  .brief,.notice,.legacy{break-inside:avoid}
+  article .lead{font-size:13pt}
+  h1{font-size:24pt}
+  section{margin-top:1rem;padding-top:1rem}
+  section h2{break-after:avoid;font-size:16pt;margin:0 0 .6rem}
+  footer{border-top:1px solid #999;padding-top:1rem}
+}
 </style>
 </head>
 <body id="poczatek">
+<a href="#tresc" class="skip">Przejdź do treści</a>
 <header>
-<p class="brand"><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="#f4e3b7" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 27C3 9 23 12 35 4c2 14-4 26-18 24M11 31l17-16M3 35q5-4 10 0t10 0t10 0t10 0M10 42q5-3 10 0t10 0t9 0"/></svg>Słowa nad jeziorem</p>
-<p class="tag">Gra słowna na Androida</p></header>
-<main><article>
+<svg class="lake" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 355" preserveAspectRatio="xMaxYMid slice">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#326965"/><stop offset=".44" stop-color="#98b9a2"/><stop offset=".78" stop-color="#f8d59a"/><stop offset="1" stop-color="#ffe2ae"/></linearGradient>
+<linearGradient id="water" x2="0" y2="1"><stop stop-color="#b2c5a4"/><stop offset=".55" stop-color="#639b8d"/><stop offset="1" stop-color="#2e6e65"/></linearGradient>
+<radialGradient id="sunlight"><stop stop-color="#ffda91" stop-opacity=".85"/><stop offset="1" stop-color="#ffe6aa" stop-opacity="0"/></radialGradient>
+<path id="pine" d="M-1 0v-12l-21 4 9-9-6 1 11-13-9 4 11-17-7 3 10-17-6 3 6-14-4 3L0-87l7 23-4-3 7 15-6-4 9 18-6-4 10 18-9-5 12 14-7-2 10 9-21-4L2 0Z"/>
+<g id="forest"><use href="#pine" transform="scale(.6)"/><use href="#pine" transform="translate(15 -1) scale(.38 .55)"/><use href="#pine" transform="translate(27) scale(.65 .85)"/><use href="#pine" transform="translate(40 1) scale(.54 .66)"/><use href="#pine" transform="translate(55) scale(.55 .47)"/><use href="#pine" transform="translate(69) scale(.7)"/><use href="#pine" transform="translate(86) scale(.6 .92)"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h960v230H0z"/>
+<ellipse cx="631" cy="148" rx="263" ry="183" fill="url(#sunlight)"/>
+<circle cx="631" cy="148" r="44" fill="#fff0bd"/>
+<path fill="none" stroke="#ffe8b5" opacity=".55" stroke-linecap="round" stroke-width="2" d="M534 145h78m-95 5h61m94-25h76m-39-5h64m-340 8h69"/>
+<path fill="#8b9f82" d="M0 160Q177 86 320 144T522 166Q586 151 659 182Q726 158 771 157Q837 149 960 84V234H0Z"/>
+<path fill="#598b7d" d="M0 130Q180 91 333 151C417 191 462 163 543 182Q638 208 697 184C827 142 827 209 960 136V228H0Z"/>
+<path fill="#3c796c" d="M0 140C215 161 319 119 431 184Q475 201 544 207L571 216H0ZM960 144C805 165 862 176 752 187L648 214H960Z"/>
+<path fill="url(#water)" d="M0 213h960v142H0z"/>
+<path fill="#ffe5ab" opacity=".91" d="M555 213h151l-45 3h-58ZM580 219h99l-17 2h-56ZM603 224h66l21 2H574ZM572 232l42-3h58l-15 3h-30l-11 1ZM605 235h67l-34 2h-64ZM588 242l37-2h49l-24 2ZM572 248l41-3h61l-30 2h-28ZM611 251h70l-48 2H578ZM603 256h66l-19 2h-55ZM625 260h56l-29 2h-71ZM580 268l47-3h47l-25 3ZM593 273h60l17 1h-92ZM593 278l32-2h30l37 2h-42l-16 2h-39l17-2ZM621 284h48l-8 2h-67ZM580 292l61-3h28l-22 2ZM603 297h42l31-1-24 3h-62ZM566 305l52-2h50l-44 3h-14ZM590 310h44l25 2h-47ZM622 316h72l-39 2h-42ZM575 324l52-2h28l-34 3ZM588 332h51l18 1h-59ZM600 342l21-2h35l-5 2ZM576 349h38l27 2h-60Z"/>
+<path fill="#397961" opacity=".58" d="M0 214h488l-71 7 21 5-78 3 52 4-124 6-12 9 70 4-63 2 6 8H0ZM960 212H786l40 6-97 5 64 6-23 4 75 7-49 4 85 10-50 11 67 20 62-2Z"/>
+<g fill="#285e53">
+<use href="#forest" transform="translate(739 218) scale(.39 .31)"/><use href="#forest" transform="translate(776 215) scale(.62 .5)"/><use href="#forest" transform="translate(830 211) scale(.79 .86)"/><use href="#forest" transform="translate(905 203) scale(.83 1.16)"/>
+<use href="#forest" transform="translate(358 213) scale(.65 .56)"/><use href="#forest" transform="translate(409 218) scale(.55 .38)"/><use href="#forest" transform="translate(466 217) scale(.48 .25)"/>
+<path d="M960 170L777 202Q762 212 681 217L748 220H960ZM0 164L340 183L450 206L555 216L421 219H0Z"/>
+</g>
+<path fill="none" stroke="#f8dfaf" stroke-width="1.7" stroke-linecap="round" opacity=".51" d="M373 232h78m50-5h41m168 16h52m-286 11h81m-50 6h33m193 6h45m-320 22h71m-108 4h56m215-4h39m-192 36h55m124-16h57m-264-30h42m108 60h25"/>
+<g fill="#154942">
+<use href="#forest" transform="translate(64 265) scale(2 2.45)"/><use href="#forest" transform="translate(227 257) scale(1.02 1.54)"/>
+<use href="#forest" transform="translate(311 253) scale(.9 .92)"/><use href="#forest" transform="translate(371 254) scale(.68 .51)"/>
+<path d="M0 213L302 222Q334 235 391 243L473 254L338 259L420 264L266 275L0 296Z"/>
+<use href="#forest" transform="translate(780 268) scale(.72 .8)"/><use href="#forest" transform="translate(836 273) scale(.84 1.46)"/><use href="#pine" transform="translate(919 261) scale(1.5 2.24)"/><use href="#pine" transform="translate(961 259) scale(1.85 2.8)"/>
+<path d="M960 205L848 247L792 253L747 264L702 269L763 272H960Z"/>
+</g>
+<path fill="#0f423b" opacity=".65" d="M960 265L765 270L865 276L785 279L841 285L783 292L868 296L823 304L875 309L860 320L899 330L889 355H960ZM0 255L422 257L329 265L391 270L342 273L388 282L318 283L371 291L292 302L342 319L272 355H0Z"/>
+<g fill="none" stroke="#234f47" stroke-width="2.6" stroke-linecap="round"><path d="M437 99q11-1 16 6 4-8 15-11m10-21q9 0 14 6 6-7 13-7m1 42q8-1 12 4 3-6 10-8"/></g>
+<g fill="#0e3c36"><path d="M654 250c0 3-7 5-9 6h-35l-10-6 10 2h39zM628 251l1-38 17 37zM625 249h-14l15-26z"/></g>
+<path stroke="#316960" opacity=".6" stroke-width="1.5" d="M591 257h67m-51 4h33m-23 3h12"/>
+</svg>
+
+<div class="wrap banner">
+<svg class="leaf" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 27C3 9 23 12 35 4c2 14-4 26-18 24M11 31l17-16M3 35q5-4 10 0t10 0t10 0t10 0M10 42q5-3 10 0t10 0t9 0"/></svg>
 <h1>Polityka prywatności</h1>
-<p class="date">Ostatnia aktualizacja · <time datetime="2026-12-30">30 grudnia 2026 r.</time></p>
+<p class="brand">Słowa nad jeziorem · Wersja 1.0.0 na Androida</p>
+<div class="date">Aktualizacja tekstu · <time datetime="2026-12-31">31 grudnia 2026 r.</time></div>
+</div>
+</header>
+<main class="wrap">
+<nav aria-label="Spis treści">
+<div class="desktop">
+<h2>Spis treści</h2>
+<ol>
+<li><a href="#1-administrator-i-kontakt"><span>1.</span> Administrator i kontakt</a></li>
+<li><a href="#6-dzieci-i-rodzice"><span>2.</span> Wiek i wspólne urządzenia</a></li>
+<li><a href="#2-dane-zapisywane-podczas-gry"><span>3.</span> Postęp i kopie zapasowe</a></li>
+<li><a href="#4-twoje-wybory-dotyczace-reklam"><span>4.</span> Reklamy i wybory prywatności</a></li>
+<li><a href="#3-reklamy-i-dane-techniczne"><span>5.</span> Dane techniczne i usługi Google</a></li>
+<li><a href="#5-kontakt-i-udzial-w-testach"><span>6.</span> Kontakt i udział w testach</a></li>
+<li><a href="#7-cele-i-podstawy-prawne"><span>7.</span> Cele i podstawy prawne</a></li>
+<li><a href="#8-odbiorcy-i-przekazywanie-danych"><span>8.</span> Odbiorcy i przekazywanie danych</a></li>
+<li><a href="#9-przechowywanie-i-usuwanie-danych"><span>9.</span> Przechowywanie i usuwanie danych</a></li>
+<li><a href="#10-bezpieczenstwo"><span>10.</span> Bezpieczeństwo</a></li>
+<li><a href="#11-twoje-prawa"><span>11.</span> Twoje prawa</a></li>
+<li><a href="#12-strona-internetowa-i-odnosniki"><span>12.</span> Strona internetowa i odnośniki</a></li>
+<li><a href="#13-zmiany-polityki"><span>13.</span> Zmiany polityki</a></li>
+</ol>
+</div>
+<details>
+<summary>Spis treści</summary>
+<ol>
+<li><a href="#1-administrator-i-kontakt"><span>1.</span> Administrator i kontakt</a></li>
+<li><a href="#6-dzieci-i-rodzice"><span>2.</span> Wiek i wspólne urządzenia</a></li>
+<li><a href="#2-dane-zapisywane-podczas-gry"><span>3.</span> Postęp i kopie zapasowe</a></li>
+<li><a href="#4-twoje-wybory-dotyczace-reklam"><span>4.</span> Reklamy i wybory prywatności</a></li>
+<li><a href="#3-reklamy-i-dane-techniczne"><span>5.</span> Dane techniczne i usługi Google</a></li>
+<li><a href="#5-kontakt-i-udzial-w-testach"><span>6.</span> Kontakt i udział w testach</a></li>
+<li><a href="#7-cele-i-podstawy-prawne"><span>7.</span> Cele i podstawy prawne</a></li>
+<li><a href="#8-odbiorcy-i-przekazywanie-danych"><span>8.</span> Odbiorcy i przekazywanie danych</a></li>
+<li><a href="#9-przechowywanie-i-usuwanie-danych"><span>9.</span> Przechowywanie i usuwanie danych</a></li>
+<li><a href="#10-bezpieczenstwo"><span>10.</span> Bezpieczeństwo</a></li>
+<li><a href="#11-twoje-prawa"><span>11.</span> Twoje prawa</a></li>
+<li><a href="#12-strona-internetowa-i-odnosniki"><span>12.</span> Strona internetowa i odnośniki</a></li>
+<li><a href="#13-zmiany-polityki"><span>13.</span> Zmiany polityki</a></li>
+</ol>
+</details>
+</nav>
+<article id="tresc" tabindex="-1">
 <p class="lead">Gra „Słowa nad jeziorem” jest przeznaczona dla osób od 16 lat. Zagadki możesz rozwiązywać bez konta w grze, również offline.</p>
 <div class="brief">
-<p><strong>Reklamy w grze.</strong> Za Twoją zgodą Google może dobierać reklamy do Twoich zainteresowań. Jeśli odmówisz personalizacji, nadal możesz grać i widzieć reklamy bez personalizacji. Premium wyłącza reklamy.</p>
-<p><strong>Twoje wybory.</strong> Gra nie pyta o wiek. Jedyny formularz zgód reklamowych wyświetla Google. Decyzję możesz zmienić w grze w sekcji „Ustawienia” › „Prywatność”.</p>
+<p><strong>Reklamy w grze.</strong> Gra prosi tylko o reklamy bez personalizacji. Jeśli odmówisz zgody na wszystkie cele albo na dostęp do pamięci urządzenia w celach reklamowych, gra nie poprosi o nowe reklamy. Nadal możesz grać. Po rozpoznaniu Premium gra wyłącza reklamy.</p>
+<p><strong>Twoje wybory.</strong> Gra nie pyta o wiek. Formularz zgód wyświetla Google. W <a href="#4-twoje-wybory-dotyczace-reklam">punkcie 4</a> znajdziesz instrukcję zmiany decyzji, a w <a href="#13-zmiany-polityki">punkcie 13</a> opis starszego wydania.</p>
 </div>
-<details><summary>Spis treści</summary><ul><li><a href="#1-administrator-i-kontakt">1. Administrator i kontakt</a></li><li><a href="#6-dzieci-i-rodzice">2. Wiek i wspólne urządzenia</a></li><li><a href="#2-dane-zapisywane-podczas-gry">3. Postęp i kopie zapasowe</a></li><li><a href="#4-twoje-wybory-dotyczace-reklam">4. Reklamy i wybory prywatności</a></li><li><a href="#3-reklamy-i-dane-techniczne">5. Dane techniczne i usługi Google</a></li><li><a href="#5-kontakt-i-udzial-w-testach">6. Kontakt i udział w testach</a></li><li><a href="#7-cele-i-podstawy-prawne">7. Cele i podstawy prawne</a></li><li><a href="#8-odbiorcy-i-przekazywanie-danych">8. Odbiorcy i przekazywanie danych</a></li><li><a href="#9-przechowywanie-i-usuwanie-danych">9. Przechowywanie i usuwanie danych</a></li><li><a href="#10-bezpieczenstwo">10. Bezpieczeństwo</a></li><li><a href="#11-twoje-prawa">11. Twoje prawa</a></li><li><a href="#12-strona-internetowa-i-odnosniki">12. Strona internetowa i odnośniki</a></li><li><a href="#13-zmiany-polityki">13. Zmiany polityki</a></li></ul></details>
-<h2 id="1-administrator-i-kontakt">1. Administrator i kontakt</h2>
+<div class="shortcuts" role="navigation" aria-label="Częste pytania">
+<a href="#zmiana-zgody">Zmiana zgody</a>
+<a href="#przywroc-zakup">Przywracanie Premium</a>
+<a href="#usuniecie-profilu">Usuwanie danych</a>
+</div>
+<section aria-labelledby="1-administrator-i-kontakt">
+<h2 id="1-administrator-i-kontakt"><span>1.</span> Administrator i kontakt</h2>
 <p>Grę „Słowa nad jeziorem” na Androida (pl.wordgame.koral) wydaje Mwood Games. Administratorem danych w opisanym tu zakresie jest <strong>Michał Łęczycki</strong>. Pytania i wnioski dotyczące danych kieruj na <a href="mailto:m.leczycki00@gmail.com">m.leczycki00@gmail.com</a>.</p>
 <p>Polityka obejmuje grę, testy wewnętrzne i zamknięte, korespondencję z wydawcą i stronę internetową gry. Google i GitHub odpowiadają również za przetwarzanie danych do własnych celów w swoich usługach.</p>
-<h2 id="6-dzieci-i-rodzice">2. Wiek i wspólne urządzenia</h2>
+</section>
+<section aria-labelledby="6-dzieci-i-rodzice">
+<h2 id="6-dzieci-i-rodzice"><span>2.</span> Wiek i wspólne urządzenia</h2>
 <p>Gra nie prosi o datę urodzenia. Nie szacuje wieku z adresu e-mail ani konta Google Play. Zgoda na reklamy nie potwierdza pełnoletności. Jeśli masz 16 lub 17 lat i masz wątpliwości, poproś zaufaną osobę dorosłą o pomoc w wyborze ustawień prywatności.</p>
-<p>Gra może odczytać grupę wieku zapisaną przez starszą wersję, żeby zachować ochronę młodszych graczy. Jeśli z zapisu wynika, że gracz ma mniej niż 16 lat, gra pomija formularz Google i reklamy. Dla rozpoznanych osób w wieku 16–17 lat wyłącza personalizację reklam. Stary zapis może pozostać na urządzeniu do usunięcia danych aplikacji.</p>
+<p>Gra może odczytać przedział wieku zapisany na tym urządzeniu przez starszą wersję i sprawdzić ustawienia ochrony w usłudze reklamowej Google. Jeśli rozpozna wiek poniżej 16 lat lub sygnał ochrony dziecka, nie uruchamia formularza Google ani reklam. Tak samo postępuje, jeśli nie może ustalić właściwej ochrony, np. z powodu uszkodzonego zapisu. Dawny zapis może pozostać do usunięcia danych gry.</p>
+<p>Gdy gra rozpozna wiek 16–17 lat lub ustawienie ochrony nastolatka, stosuje ochronę dla nastolatków. Brak zapisu wieku lub dawny wybór osoby dorosłej nie potwierdza pełnoletności. Gra może wtedy nie wiedzieć, ile masz lat. Zarówno przy nieznanym wieku, jak i przy ochronie nastolatka gra może poprosić wyłącznie o reklamy bez personalizacji na warunkach z punktu 4.</p>
 <p>Rodzic lub opiekun może napisać do wydawcy w sprawie danych dziecka. Wystarczy krótki opis sprawy bez przesyłania dokumentów dziecka.</p>
 <p><strong>Wspólny telefon lub tablet.</strong> Gra nie rozpoznaje osoby przy ekranie. W jednym profilu Androida możecie dzielić postęp w grze, poprzednie wybory Google i ograniczenia wiekowe. Jeśli to możliwe, korzystajcie z osobnych profili Androida. Gdy zmieniacie się przy urządzeniu, sprawdźcie ustawienia opisane w punkcie 4.</p>
-<h2 id="2-dane-zapisywane-podczas-gry">3. Postęp i kopie zapasowe</h2>
+</section>
+<section aria-labelledby="2-dane-zapisywane-podczas-gry">
+<h2 id="2-dane-zapisywane-podczas-gry"><span>3.</span> Postęp i kopie zapasowe</h2>
 <p>Na urządzeniu gra zapisuje m.in. ukończone plansze, odkryte litery, słowa bonusowe, monety, podpowiedzi, medale, karty, wyniki i daty wyzwań oraz ustawienia. Zapamiętuje odebrane nagrody, żeby nie przyznać ich dwukrotnie. Dodatkowe kopie pomagają odzyskać stan po błędzie.</p>
 <p>Gra nie przesyła plików postępu do wydawcy ani do usług reklamowych. Nie prowadzi własnej synchronizacji między telefonami. W grze nie ma publicznych profili ani czatu.</p>
-<p><strong>Premium i Google Play.</strong> Zakup Premium jest dobrowolny i jednorazowy. Gra używa Google Play Billing przy uruchomieniu, po wznowieniu i okresowo podczas gry, aby sprawdzić dostępność produktu, cenę i uprawnienie do Premium. Dotyczy to również gry bez reklam. Do zakupu i przywrócenia Premium potrzebujesz internetu oraz właściwego konta Google Play.</p>
+<p><strong>Premium i Google Play.</strong> Zakup Premium jest dobrowolny i jednorazowy. Przy uruchomieniu, po wznowieniu i okresowo podczas gry usługa Google Play Billing może sprawdzać ofertę, cenę i uprawnienie do Premium. Dotyczy to także osób grających bez reklam i osób, które nic nie kupiły. Do zakupu i przywrócenia Premium potrzebujesz internetu oraz właściwego konta Google Play.</p>
 <p>Google Play obsługuje płatność na zasadach Google. Gra nie otrzymuje numeru karty ani hasła do konta. Sklep i jego biblioteka korzystają z informacji o aplikacji, urządzeniu i transakcji. Gra otrzymuje m.in. identyfikator produktu, dane o czasie i stanie zakupu, podpis i token. Używa ich do sprawdzenia zakupu, przyznania korzyści i potwierdzenia realizacji w Google Play. Gra nie wysyła tych danych do reklamodawców. Wydawca może mieć dostęp do informacji o zamówieniach i zwrotach w konsoli Google Play.</p>
-<p>W profilu gry pozostają skrót tokenu i stan nagród. Odrębny zapis uprawnienia z zabezpieczeniem Android Keystore jest wyłączony ze standardowych kopii Androida. Dzięki temu możesz korzystać z potwierdzonego Premium także offline. Jeśli po ponowieniu sprawdzenia gra uzna na podstawie odpowiedzi sklepu, że nie masz już uprawnienia, dalsze korzyści przestaną działać. Przywrócenie Premium nie odtwarza lokalnego postępu. Gra sprawdza historię przyznania prezentu w profilu i stan potwierdzenia zakupu w sklepie, by uniknąć ponownej wypłaty.</p>
+<p><strong>Zakup oczekujący nie odblokowuje Premium.</strong> Po weryfikacji zakupu gra zapisuje korzyści i w razie potrzeby wysyła do sklepu potwierdzenie realizacji. W profilu pozostają stan nagród i skrót tokenu, który wiąże zapis z zakupem. Gra sprawdza historię profilu i stan potwierdzenia w sklepie, żeby nie powtórzyć jednorazowego prezentu 500 monet za pierwszy kwalifikujący się zakup na tym profilu.</p>
+<p>Odrębny zapis uprawnienia chroniony przez Android Keystore jest wyłączony ze standardowych kopii Androida. Gdy zgadza się z profilem, pozwala korzystać z Premium także offline. Jeśli po kolejnych sprawdzeniach gra stwierdzi na podstawie odpowiedzi sklepu, że nie masz już uprawnienia, dalsze korzyści przestaną działać.</p>
+<p id="przywroc-zakup"><strong>Przywracanie.</strong> Po zmianie urządzenia lub wyczyszczeniu danych wybierz „Premium” › „Przywróć zakup”. Do czasu rozpoznania uprawnienia gra może działać jak wersja bezpłatna. Przywrócenie zakupu nie odtwarza lokalnego postępu, salda ani wykorzystanego prezentu.</p>
 <p>Zależnie od ustawień Android może tworzyć kopie postępu i preferencji, w tym zapisanych decyzji o prywatności, lub przenosić je na inne urządzenie. Kopiami zarządzasz w ustawieniach systemu.</p>
-<h2 id="4-twoje-wybory-dotyczace-reklam">4. Reklamy i wybory prywatności</h2>
-<p><strong>W bezpłatnej wersji</strong> gra przy uruchomieniu sprawdza ustawienia prywatności za pomocą Google User Messaging Platform (UMP), jeśli pozwalają na to ustawienia ochronne. Google uwzględnia m.in. Twój region i poprzednie wybory. Połączenie z Google może nastąpić przed ukończeniem 20 plansz, nawet gdy nie zobaczysz reklam ani formularza. W Premium możesz poprosić o dostęp do wcześniejszych decyzji Google bez włączania reklam.</p>
+</section>
+<section aria-labelledby="4-twoje-wybory-dotyczace-reklam">
+<h2 id="4-twoje-wybory-dotyczace-reklam"><span>4.</span> Reklamy i wybory prywatności</h2>
+<p>W bezpłatnej wersji gra sprawdza Twoje wybory za pomocą usługi Google User Messaging Platform (UMP), jeśli pozwalają na to ustawienia ochronne i połączenie z internetem. Może to nastąpić już przy uruchomieniu lub po odzyskaniu połączenia, zanim ukończysz 20 plansz. Google uwzględnia m.in. Twój region i poprzednie wybory. Połączenie może nastąpić, nawet gdy nie zobaczysz formularza ani reklamy.</p>
 <p>Google może wyświetlić formularz, gdy potrzebuje Twojej decyzji, np. po raz pierwszy lub po wygaśnięciu wcześniejszego wyboru. Możesz odmówić zgody, wybrać konkretne cele i dostawców lub zgłosić sprzeciw wobec przetwarzania na podstawie uzasadnionego interesu. Zamknięcie i ponowne otwarcie gry nie kasuje wyborów. Gra korzysta z decyzji zapisanych przez Google.</p>
-<p><strong>Jak zmienić lub wycofać zgodę?</strong> Otwórz „Ustawienia” › „Prywatność” › „Opcje Google”. Ta opcja wymaga internetu. Jest widoczna, gdy Google wymaga dostępu do ustawień, a w Premium pozwala sprawdzić, czy formularz jest dostępny. W formularzu możesz zmienić decyzje, w tym cofnąć zgodę.</p>
-<p>Gdy otworzysz opcje Google, gra usuwa wcześniej załadowane reklamy. Przed kolejnym pobraniem sprawdza nowe wybory. Wycofanie zgody nie usuwa automatycznie wcześniej zebranych danych. Jeśli nie da się ustalić decyzji, nie ma internetu lub reklama jest niedostępna, nadal możesz grać. Odmowa nie przyznaje Premium.</p>
-<p><strong>Reklamy spersonalizowane.</strong> Jeśli udzielisz wymaganych zgód, Google i uprawnieni partnerzy mogą utworzyć profil Twoich zainteresowań na podstawie wcześniejszej aktywności, np. używanych aplikacji lub odwiedzanych stron. Profil może wpływać na to, którą reklamę zobaczysz. Zależy to także od ustawień urządzenia i ograniczeń Google.</p>
-<p><strong>Reklamy niespersonalizowane.</strong> Po odmowie personalizacji możesz zobaczyć reklamę dobraną np. do rodzaju gry lub przybliżonej lokalizacji, bez użycia profilu zainteresowań. Nadal potrzebna jest m.in. zgoda na dostęp do pamięci urządzenia do celów reklamowych. Google może jej używać do ograniczania liczby wyświetleń, zbiorczych pomiarów i ochrony przed nadużyciami.</p>
-<p><strong>Reklamy ograniczone (Limited Ads).</strong> Nawet jeśli odmówisz wszystkich zgód lub wycofasz zgodę na dostęp do pamięci urządzenia w celach reklamowych, gra może poprosić Google o reklamę ograniczoną. Google ocenia, czy może ją dostarczyć bez dopasowania do Twoich zainteresowań. Do dostarczenia reklamy nadal używa adresu IP. Przy włączonej automatycznej sprzedaży takich reklam Google może korzystać z pamięci urządzenia do wykrywania nieprawidłowego ruchu, np. fałszywych kliknięć. Google może też tymczasowo zapisać treść reklamy na urządzeniu. Reklama może się nie pojawić.</p>
+<p id="zmiana-zgody" class="notice"><strong>Jak zmienić lub wycofać zgodę?</strong> Połącz się z internetem. Wybierz „Ustawienia” › „Prywatność” › „Ustawienia dotyczące prywatności i plików cookie”. Zmień wybór w formularzu Google i zatwierdź go. Samo otwarcie ustawień nie zmienia zgody.</p>
+<p>W bezpłatnej grze przycisk pojawia się, gdy Google wymaga dostępu do opcji. W Premium możesz użyć tego przycisku, by sprawdzić dostępność formularza bez włączania reklam. W obu przypadkach dostęp zależy od ochrony opisanej w punkcie 2. Jeśli formularz się nie otworzy, sprawdź połączenie i spróbuj ponownie. Jeśli nadal nie możesz zmienić decyzji, napisz na adres z punktu 1.</p>
+<p>Kiedy rozpoczynasz zmianę w formularzu Google, gra odrzuca wcześniej przygotowane reklamy. Przed kolejnym pobraniem sprawdza Twoje wybory. Wycofanie zgody lub włączenie Premium nie usuwa automatycznie wcześniej przekazanych danych. Usługi Google mogą nadal obsługiwać rozpoczęte już czynności, np. trwający pokaz.</p>
+<p><strong>Bez personalizacji dla wszystkich.</strong> Nawet jeśli zezwolisz na personalizację w formularzu Google, ta wersja gry pozostawia ją wyłączoną. Gdy odmówisz tylko personalizacji, możesz zobaczyć reklamę dobraną np. do rodzaju gry, bez korzystania z profilu Twoich zainteresowań.</p>
+<p>Gra wymaga aktualnego potwierdzenia wyborów, w tym zgody na dostęp do pamięci urządzenia w celach reklamowych i odpowiednich decyzji dotyczących Google oraz pozostałych wymaganych celów. Google może używać pamięci m.in. do ograniczania liczby wyświetleń, pomiarów zbiorczych i ochrony przed nadużyciami.</p>
+<p><strong>Pełna odmowa lub brak zgody na dostęp do pamięci.</strong> Jeśli odrzucisz wszystkie cele albo odmówisz zgody na dostęp do pamięci w celach reklamowych lub ją wycofasz, gra nie prosi o nowe banery, reklamy między planszami ani filmy za nagrodę. Nie zastępuje odmowy reklamami niespersonalizowanymi ani ograniczonymi (Limited Ads). Wstrzymuje też pobieranie reklam przy braku sieci, błędzie formularza lub niespójnych danych o Twoich wyborach. Nadal możesz grać. Odmowa nie przyznaje Premium.</p>
 <p>Po wygraniu 20 różnych plansz na kolejnej nieukończonej planszy może pojawić się na dole baner Google AdMob. Po wygraniu 25 różnych plansz, a potem co pięć nowych wygranych, w przerwie między poziomami, po zapisaniu wyniku, może pojawić się automatyczna reklama pełnoekranowa. Gra nie nadrabia pominiętych pokazów. Reklamę może pobrać z wyprzedzeniem. Oglądanie filmów za nagrodę jest dobrowolne. W sklepie z podpowiedziami lub po wygranej gra może pobrać film, zanim zdecydujesz, czy go obejrzysz. Za obejrzenie filmu możesz dostać podpowiedź lub podwoić nagrodę monetową za planszę.</p>
-<h2 id="3-reklamy-i-dane-techniczne">5. Dane techniczne i usługi Google</h2>
+</section>
+<section aria-labelledby="3-reklamy-i-dane-techniczne">
+<h2 id="3-reklamy-i-dane-techniczne"><span>5.</span> Dane techniczne i usługi Google</h2>
 <p>Przy starcie, także bez reklam, składnik Google może lokalnie odczytać model urządzenia, wersję systemu, nazwę pakietu oraz wersje gry i bibliotek.</p>
 <p>Podczas sprawdzania ustawień prywatności Google otrzymuje adres IP. Usługa UMP może też przekazać identyfikator i wersję aplikacji, język, model telefonu, parametry ekranu oraz wcześniejsze wybory dotyczące prywatności.</p>
-<p><strong>Ochrona przy wyświetlaniu reklam.</strong> Gra stosuje filtr treści G. Jeśli obowiązuje ochrona dzieci lub nastolatków, gra nie zezwala na personalizację. Google stosuje też własne zabezpieczenia dla rozpoznanych osób niepełnoletnich. Gdy gra nie zna Twojego wieku, nie podaje Google, że jesteś osobą dorosłą. Sam filtr treści nie rozpoznaje wieku.</p>
-<p>Gra zachowuje co najmniej 120 sekund przerwy przed następną automatyczną reklamą pełnoekranową, również po filmie za nagrodę. Przy zgodzie na dostęp do pamięci w celach reklamowych może zapamiętać na urządzeniu czas zakończenia reklamy. W trybie ograniczonym do odmierzania przerw służy wyłącznie pamięć operacyjna gry.</p>
+<p><strong>Ochrona przy wyświetlaniu reklam.</strong> Gra stosuje filtr treści G. Filtr ogranicza tematykę reklam i nie rozpoznaje wieku. Gdy gra nie zna Twojego wieku, nie oznacza Cię jako osoby dorosłej.</p>
+<p>Przed kolejną automatyczną reklamą pełnoekranową gra odmierza co najmniej 120 sekund przerwy, również po filmie za nagrodę. Za zgodą na dostęp do pamięci w celach reklamowych gra może zapisać informację o rozpoczęciu pokazu, a następnie czas jego zakończenia. Jeśli pokaz zostanie przerwany, pierwszy zapis może pozostać na urządzeniu.</p>
 <p>Po uruchomieniu Google Mobile Ads Google automatycznie zbiera i udostępnia dane do obsługi i pomiaru reklam, analizy działania usług i zapobiegania nadużyciom. Zakres zależy od konfiguracji i Twoich wyborów. Poszczególne rodzaje danych mają różne zastosowania.</p>
 <ul>
 <li><p><strong>Adres IP</strong> pozwala oszacować przybliżoną lokalizację. Gra nie prosi o dostęp do GPS.</p></li>
@@ -77,46 +271,69 @@ footer{text-align:center;padding:0 1.2rem 2rem;color:#526455;font-size:.9rem}.ju
 <li><p><strong>Diagnostyka</strong> może obejmować błędy, awarie, wydajność, czas uruchomienia, zużycie energii i parametry urządzenia.</p></li>
 <li><p><strong>Identyfikatory</strong> mogą obejmować identyfikator zestawu aplikacji (App Set ID) oraz w niektórych sytuacjach identyfikatory powiązane z kontami na urządzeniu. Google Mobile Ads tworzy też zmieniający się identyfikator instancji biblioteki dla aplikacji. Pomaga on dostarczać i wyświetlać reklamy oraz chronić je przed nadużyciami.</p></li>
 </ul>
-<p>Gra nie żąda uprawnienia do identyfikatora reklamowego Androida (AAID). Na starszych wersjach Androida biblioteki Google mogą mieć dostęp do niego zależnie od systemu, ustawień prywatności i Twoich zgód. Nie tworzy własnego identyfikatora zastępczego ani cyfrowego odcisku urządzenia.</p>
-<p><strong>Identyfikator własny wydawcy (Publisher First-Party ID).</strong> Gdy Twoje zgody i pozostałe ustawienia pozwalają na personalizację reklam, gra zezwala Google na użycie tego identyfikatora. Google może go utworzyć w imieniu wydawcy, aby rozpoznać użytkownika w jego aplikacjach i dopasować reklamy. Gra wyłącza tę funkcję dla reklam niespersonalizowanych i ograniczonych oraz przy ochronie dzieci i nastolatków.</p>
+<p><strong>Identyfikator reklamowy Androida (AAID).</strong> Ta wersja gry nie prosi o uprawnienie do AAID. Zgodnie z <a href="https://developer.android.com/about/versions/13/behavior-changes-13#advertising-id">dokumentacją Google</a> przy tej konfiguracji usługi Google Play zwracają ciąg zer zamiast identyfikatora. Gra nie tworzy własnego identyfikatora zastępczego ani cyfrowego odcisku urządzenia.</p>
+<p><strong>Identyfikator własny wydawcy (Publisher First-Party ID, PFID).</strong> Po uruchomieniu usługi reklamowej gra żąda wyłączenia tego identyfikatora. Zanim poprosi o reklamę, wymaga potwierdzenia wyłączenia. Usługa może nadal przetwarzać inne dane techniczne opisane w tym punkcie.</p>
 <p>Google Mobile Ads może pobierać App Set ID do analizy działania aplikacji i wykrywania oszustw. Wydawca zobowiązuje się nie wykorzystywać App Set ID do personalizacji ani pomiaru reklam i nie łączyć go z innymi identyfikatorami urządzenia ani z danymi osobowymi lub poufnymi.</p>
-<p>Więcej informacji zawierają <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">opis danych Google Mobile Ads</a>, <a href="https://support.google.com/admob/answer/14199649?hl=pl">informacje o identyfikatorze wydawcy</a>, <a href="https://support.google.com/admob/answer/10105530?hl=pl">opis reklam ograniczonych</a>, <a href="https://policies.google.com/technologies/partner-sites?hl=pl">zasady Google dla aplikacji partnerskich</a> oraz <a href="https://policies.google.com/privacy?hl=pl">polityka prywatności Google</a>. Odnośniki znajdziesz w internetowej wersji tej polityki.</p>
-<h2 id="5-kontakt-i-udzial-w-testach">6. Kontakt i udział w testach</h2>
+<p>Więcej informacji zawierają <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">opis danych Google Mobile Ads</a>, <a href="https://support.google.com/admob/answer/14199649?hl=pl">informacje o identyfikatorze wydawcy</a>, <a href="https://developers.google.com/admob/android/privacy/ad-serving-modes">opis trybów reklam</a>, <a href="https://policies.google.com/technologies/partner-sites?hl=pl">zasady Google dla aplikacji partnerskich</a> oraz <a href="https://policies.google.com/privacy?hl=pl">polityka prywatności Google</a>. Odnośniki znajdziesz w internetowej wersji tej polityki.</p>
+</section>
+<section aria-labelledby="5-kontakt-i-udzial-w-testach">
+<h2 id="5-kontakt-i-udzial-w-testach"><span>6.</span> Kontakt i udział w testach</h2>
 <p>Kiedy piszesz do wydawcy, otrzymuje on adres e-mail, nazwę nadawcy, wiadomość i załączniki. Używa ich do odpowiedzi, rozwiązania problemu lub obsługi wniosku. Skrzynkę obsługuje Gmail. Nie przesyłaj haseł, dokumentów, identyfikatorów urządzenia ani całego zapisu gry.</p>
 <p>W testach wewnętrznych lub zamkniętych adres e-mail konta Google może być potrzebny do przyznania dostępu w Google Play. Przekazane uwagi, opisy błędów i informacje o urządzeniu pomagają poprawić grę. Udział nie oznacza zgody na marketing. Możesz zrezygnować z testu w Google Play i poprosić wydawcę o usunięcie z listy.</p>
-<h2 id="7-cele-i-podstawy-prawne">7. Cele i podstawy prawne</h2>
-<p>Gdy wydawca przetwarza dane osobowe, stosuje podstawy prawne właściwe dla danego celu zgodnie z RODO lub jego brytyjskim odpowiednikiem (UK GDPR).</p>
+</section>
+<section aria-labelledby="7-cele-i-podstawy-prawne">
+<h2 id="7-cele-i-podstawy-prawne"><span>7.</span> Cele i podstawy prawne</h2>
+<p>Gdy wydawca przetwarza dane osobowe, stosuje podstawy prawne właściwe dla danego celu zgodnie z <a href="https://eur-lex.europa.eu/legal-content/PL/TXT/?uri=CELEX:32016R0679">RODO</a> lub jego brytyjskim odpowiednikiem (UK GDPR).</p>
 <ul>
 <li><p><strong>Gra, zapis i zakup Premium.</strong> Wykonanie umowy w zakresie niezbędnym do udostępnienia Ci wybranych funkcji, w tym realizacji i przywracania zakupów (art. 6 ust. 1 lit. b RODO).</p></li>
 <li><p><strong>Ochrona młodszych graczy.</strong> Zachowanie ograniczeń dla rozpoznanych młodszych graczy służy ochronie ich prywatności. W zakresie niewymagającym zgody podstawą jest prawnie uzasadniony interes wydawcy (art. 6 ust. 1 lit. f).</p></li>
 <li><p><strong>Sprawdzanie i zapamiętywanie decyzji.</strong> Sprawdzanie ustawień, obsługa formularza i zapamiętywanie Twoich decyzji służą ochronie prywatności i respektowaniu Twoich wyborów. W zakresie niewymagającym zgody jest to prawnie uzasadniony interes wydawcy (art. 6 ust. 1 lit. f RODO).</p></li>
-<li><p><strong>Reklamy, pomiar i analiza.</strong> Personalizacja reklam wymaga Twojej zgody (art. 6 ust. 1 lit. a). W formularzu możesz też zezwolić na zapis i odczyt informacji na urządzeniu, pomiary i inne wskazane cele. W przypadku działań opartych na uzasadnionym interesie dostawcy opisują go w opcjach Google. Takie działania nie zastępują wymaganej zgody na dostęp do urządzenia.</p></li>
+<li><p><strong>Reklamy i pomiary.</strong> W formularzu Google możesz osobno decydować o dostępie do pamięci urządzenia, pomiarach i innych wskazanych celach. Gra respektuje te wybory i pozostawia personalizację wyłączoną. W przypadku przetwarzania danych osobowych na podstawie zgody stosuje się art. 6 ust. 1 lit. a RODO. Informacje o dostawcach i celach, dla których powołują się na prawnie uzasadniony interes, znajdziesz w opcjach Google. Taki interes nie zastępuje wymaganej zgody na dostęp do pamięci urządzenia.</p></li>
 <li><p><strong>Kontakt, testy i bezpieczeństwo.</strong> Prawnie uzasadnione interesy wydawcy obejmują odpowiedzi na pytania, organizację testów, diagnozowanie błędów, zapobieganie nadużyciom oraz ustalanie, dochodzenie lub obronę roszczeń (art. 6 ust. 1 lit. f RODO).</p></li>
 <li><p><strong>Obowiązki prawne.</strong> Wydawca przetwarza niezbędne dane, by wykonać obowiązki prawne, np. rozpatrzyć Twój wniosek o realizację praw wynikających z art. 12–22 RODO (art. 6 ust. 1 lit. c RODO).</p></li>
 </ul>
 <p>Podanie danych kontaktowych i informacji na potrzeby testu jest dobrowolne. Bez adresu zwrotnego wydawca może nie być w stanie odpowiedzieć, a bez adresu konta Google udział w teście może być niemożliwy.</p>
-<h2 id="8-odbiorcy-i-przekazywanie-danych">8. Odbiorcy i przekazywanie danych</h2>
+</section>
+<section aria-labelledby="8-odbiorcy-i-przekazywanie-danych">
+<h2 id="8-odbiorcy-i-przekazywanie-danych"><span>8.</span> Odbiorcy i przekazywanie danych</h2>
 <p>Zależnie od tego, z czego korzystasz, dane mogą otrzymywać Google (AdMob, UMP, Google Play i Gmail), partnerzy reklamowi wskazani w informacjach i formularzach Google oraz GitHub, który udostępnia stronę gry. Wydawca może również przekazać dane uprawnionym organom, jeśli wymagają tego przepisy.</p>
 <p>Dostawcy mogą przetwarzać dane poza Europejskim Obszarem Gospodarczym i Wielką Brytanią, m.in. w Stanach Zjednoczonych. Zależnie od usługi i kraju podstawą przekazania może być decyzja uznająca odpowiedni stopień ochrony lub odpowiednie zabezpieczenia umowne, np. standardowe klauzule umowne lub właściwe postanowienia brytyjskie.</p>
 <p>Informacje o zabezpieczeniach i możliwości uzyskania ich kopii znajdziesz w <a href="https://policies.google.com/privacy/frameworks?hl=pl">zasadach Google dotyczących transferów</a> i <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">polityce prywatności GitHub</a>. W sprawie danych przetwarzanych przez wydawcę możesz też napisać na podany adres kontaktowy.</p>
-<h2 id="9-przechowywanie-i-usuwanie-danych">9. Przechowywanie i usuwanie danych</h2>
-<p>Dane gry, w tym historia przyznania prezentu i ewentualny zapis czasu ostatniej reklamy pełnoekranowej, pozostają na urządzeniu do zmiany lub usunięcia. Google może zapamiętać decyzje o prywatności do czasu ich zmiany lub wygaśnięcia. Starsze kopie mogą pozostać do wyczyszczenia danych aplikacji. Google przechowuje historię zamówień według własnych zasad. Wydawca zachowuje wymagane dokumenty rozliczeniowe przez okres wynikający z obowiązków podatkowych i rachunkowych.</p>
-<p><strong>Aby usunąć profil lokalny,</strong> wybierz grę w ustawieniach aplikacji Androida i skorzystaj z funkcji wyczyszczenia danych. Utracisz lokalne postępy, monety i pozostałe nagrody. Kopiami systemowymi zarządzasz oddzielnie. Wydawca nie ma zdalnego dostępu do Twojego zapisu.</p>
+</section>
+<section aria-labelledby="9-przechowywanie-i-usuwanie-danych">
+<h2 id="9-przechowywanie-i-usuwanie-danych"><span>9.</span> Przechowywanie i usuwanie danych</h2>
+<p>Dane gry, w tym historia przyznania prezentu oraz ewentualny zapis rozpoczęcia lub zakończenia ostatniego pokazu pełnoekranowego, mogą pozostać na urządzeniu do zmiany lub usunięcia. Google może zapamiętać decyzje o prywatności do czasu ich zmiany lub wygaśnięcia. Starsze kopie mogą pozostać do wyczyszczenia danych aplikacji. Google przechowuje historię zamówień według własnych zasad. Wydawca zachowuje wymagane dokumenty rozliczeniowe przez okres wynikający z obowiązków podatkowych i rachunkowych.</p>
+<p id="usuniecie-profilu" class="notice"><strong>Aby usunąć profil lokalny,</strong> wybierz grę w ustawieniach aplikacji Androida i skorzystaj z funkcji wyczyszczenia danych. Utracisz lokalne postępy, monety i pozostałe nagrody. Kopiami systemowymi zarządzasz oddzielnie. Wydawca nie ma zdalnego dostępu do Twojego zapisu.</p>
 <p>Wydawca przechowuje wiadomości przez czas potrzebny do obsługi sprawy, a dane organizacyjne testerów przez czas udziału w testach i rozpatrywania powiązanych zgłoszeń. Później zachowuje jedynie dane potrzebne do wykonania obowiązków prawnych lub ochrony roszczeń, przez czas wynikający z tych obowiązków lub właściwych terminów przedawnienia.</p>
 <p>Wyczyszczenie danych aplikacji nie usuwa automatycznie informacji przekazanych wcześniej dostawcom. Czas ich przechowywania zależy od rodzaju danych, celu i ustawień usługi. Szczegóły opisują <a href="https://policies.google.com/technologies/retention?hl=pl">zasady przechowywania danych przez Google</a> i <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">polityka prywatności GitHub</a>. Możesz też skorzystać z <a href="https://myaccount.google.com/data-and-privacy">narzędzi prywatności konta Google</a>.</p>
-<h2 id="10-bezpieczenstwo">10. Bezpieczeństwo</h2>
+</section>
+<section aria-labelledby="10-bezpieczenstwo">
+<h2 id="10-bezpieczenstwo"><span>10.</span> Bezpieczeństwo</h2>
 <p>Android zarządza przestrzenią aplikacji, w której gra zapisuje pliki. Google szyfruje przesyłane dane Google Mobile Ads za pomocą protokołu TLS. Strona gry korzysta z HTTPS. Ochrona telefonu i kopii systemowych zależy również od ustawień urządzenia i dostawcy systemu.</p>
-<h2 id="11-twoje-prawa">11. Twoje prawa</h2>
+</section>
+<section aria-labelledby="11-twoje-prawa">
+<h2 id="11-twoje-prawa"><span>11.</span> Twoje prawa</h2>
 <p>Na zasadach określonych w przepisach możesz żądać dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania oraz przeniesienia. Zgodę możesz wycofać w każdej chwili. Nie wpływa to na zgodność z prawem wcześniejszego przetwarzania. Zakres poszczególnych praw zależy od podstawy i okoliczności przetwarzania.</p>
 <p><strong>Prawo do sprzeciwu.</strong> Jeżeli podstawą przetwarzania jest prawnie uzasadniony interes, możesz w każdej chwili wnieść sprzeciw z przyczyn związanych z Twoją szczególną sytuacją. Wobec przetwarzania do celów marketingu bezpośredniego, w tym związanego z nim profilowania, możesz wnieść sprzeciw w każdej chwili bez podawania powodu.</p>
 <p>W sprawie danych przetwarzanych przez wydawcę napisz na <a href="mailto:m.leczycki00@gmail.com">m.leczycki00@gmail.com</a>. Opisz sprawę i wskaż, z którego prawa chcesz skorzystać. Wydawca może poprosić o dodatkowe informacje niezbędne do odnalezienia danych i sprawdzenia, czy możesz złożyć taki wniosek.</p>
-<p>Masz prawo złożyć skargę do organu ochrony danych osobowych. W Polsce jest nim <strong>Prezes Urzędu Ochrony Danych Osobowych</strong>. Informacje o składaniu skarg znajdziesz na <a href="https://uodo.gov.pl/">uodo.gov.pl</a>. W Wielkiej Brytanii skargę możesz najpierw skierować do wydawcy, a następnie do <a href="https://ico.org.uk/for-the-public/how-to-make-a-data-protection-complaint/">ICO (ico.org.uk)</a>.</p>
-<h2 id="12-strona-internetowa-i-odnosniki">12. Strona internetowa i odnośniki</h2>
-<p>Politykę możesz przeczytać w grze bez internetu. Otwarcie strony w przeglądarce łączy Cię z usługą <strong>GitHub Pages</strong>. GitHub zapisuje adresy IP odwiedzających w celach bezpieczeństwa, również bez logowania. Wydawca nie umieszcza na stronie reklam, własnej analityki, formularzy ani skryptów śledzących.</p>
+<p>Masz prawo złożyć skargę do organu ochrony danych osobowych. W Polsce jest nim <strong>Prezes Urzędu Ochrony Danych Osobowych</strong>. Informacje o składaniu skarg znajdziesz na <a href="https://uodo.gov.pl/">uodo.gov.pl</a>. W Wielkiej Brytanii skargę skieruj najpierw do wydawcy. Jeśli sprawy nie uda się rozwiązać, możesz zwrócić się do <a href="https://ico.org.uk/for-the-public/how-to-make-a-data-protection-complaint/">ICO (ico.org.uk)</a>.</p>
+</section>
+<section aria-labelledby="12-strona-internetowa-i-odnosniki">
+<h2 id="12-strona-internetowa-i-odnosniki"><span>12.</span> Strona internetowa i odnośniki</h2>
+<p>W grze wybierz „Ustawienia” › „Prywatność” › „Polityka offline”, aby przeczytać ten dokument bez internetu. Aby otworzyć stronę w przeglądarce, wybierz „Strona www”, a następnie „Otwórz stronę”. Możesz też wybrać „Anuluj”. Otwarcie strony łączy Cię z usługą <strong>GitHub Pages</strong>. GitHub zapisuje adresy IP odwiedzających w celach bezpieczeństwa, również bez logowania. Wydawca nie umieszcza na stronie reklam, własnej analityki, formularzy ani skryptów śledzących.</p>
 <p>Więcej informacji znajdziesz w <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">dokumentacji GitHub Pages</a> i <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">polityce prywatności GitHub</a>. Gdy otwierasz zewnętrzny odnośnik, dane przetwarza też dostawca odwiedzanej strony zgodnie ze swoimi zasadami prywatności.</p>
-<h2 id="13-zmiany-polityki">13. Zmiany polityki</h2>
-<p>Adres polityki w internecie to <a href="https://mleczycki.github.io/slowa-nad-jeziorem/">https://mleczycki.github.io/slowa-nad-jeziorem/</a>. Datę ostatniej aktualizacji znajdziesz u góry dokumentu. Jeśli zmiana wymaga dodatkowego powiadomienia lub ponownej zgody, wydawca poinformuje Cię o niej odpowiednio do jej zakresu. Sama publikacja zmiany nie zastępuje wymaganej zgody.</p>
-</article></main>
-<footer><a class="jump" href="#poczatek">Wróć na górę</a><br>Mwood Games · Michał Łęczycki · <a href="mailto:m.leczycki00@gmail.com">m.leczycki00@gmail.com</a></footer>
+<p class="address"><a href="https://mleczycki.github.io/slowa-nad-jeziorem/">https://mleczycki.github.io/<wbr>slowa-nad-jeziorem/</a></p>
+</section>
+<section aria-labelledby="13-zmiany-polityki">
+<h2 id="13-zmiany-polityki"><span>13.</span> Zmiany polityki</h2>
+<p class="legacy"><strong>Starsze wydanie 0.15.4 (29).</strong> Jeśli nadal używasz tego wydania, wybierz w nim „Ustawienia” › „Prywatność” › „Polityka offline”. Przycisk do zmiany decyzji nosi tam nazwę „Opcje Google”. Za zgodą na personalizację i przy braku innych ograniczeń starsza wersja mogła prosić o reklamy dopasowane do Twoich zainteresowań i zezwalać na użycie identyfikatora wydawcy. Po pełnej odmowie lub odmowie dostępu do pamięci mogła prosić o reklamy ograniczone. W tych reklamach Google może korzystać z adresu IP, a zależnie od ustawień także z pamięci urządzenia do wykrywania nadużyć. Opisane w punktach 2, 4 i 5 zasady wersji 1.0.0 nie zmieniają działania starszych instalacji.</p>
+<p>Jeśli zmiana wymaga dodatkowego powiadomienia lub ponownej zgody, wydawca poinformuje Cię o niej odpowiednio do jej zakresu. Sama publikacja zmiany nie zastępuje wymaganej zgody.</p>
+</section>
+</article>
+</main>
+<footer><div class="wrap end">
+<div>Mwood Games · Michał Łęczycki<br><a href="mailto:m.leczycki00@gmail.com">m.leczycki00@gmail.com</a></div>
+<a class="top" href="#poczatek">Wróć na górę <span aria-hidden="true">↑</span></a>
+</div></footer>
 </body>
 </html>
